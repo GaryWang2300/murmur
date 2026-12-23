@@ -67,6 +67,13 @@ def start(home, wav, **env):
     return p
 
 
+def toggle_twice(home):
+    env = os.environ | {"MURMUR_HOME": str(home)}  # the running copy is found through its folder
+    subprocess.run([MURMUR, "toggle"], check=True, env=env)
+    time.sleep(1)
+    subprocess.run([MURMUR, "toggle"], check=True, env=env)
+
+
 def open_target(name):
     out = TEMP / name
     processes.append(subprocess.Popen([sys.executable, str(HERE / "target.py"), str(out)]))
@@ -153,9 +160,7 @@ def linux(app, home, wav):
     check("a terminal gets a single line", plain(text), "please send the report to the team by thursday thank you")
 
     read = open_target("three.txt")
-    subprocess.run([MURMUR, "toggle"], check=True)
-    time.sleep(1)
-    subprocess.run([MURMUR, "toggle"], check=True)
+    toggle_twice(home)
     check("murmur toggle works", wait_for(read, lambda t: "hank" in t), lambda t: "hank" in t)
     app.terminate()
     app.wait()
@@ -166,9 +171,7 @@ def linux(app, home, wav):
     (tools / "wl-copy").write_text(f"#!/bin/sh\ncat > {copied}\n")
     (tools / "wl-copy").chmod(0o755)
     start(TEMP / "wayland", wav, XDG_SESSION_TYPE="wayland", PATH=f"{tools}:{os.environ['PATH']}")
-    subprocess.run([MURMUR, "toggle"], check=True)
-    time.sleep(1)
-    subprocess.run([MURMUR, "toggle"], check=True)
+    toggle_twice(TEMP / "wayland")
     text = wait_for(lambda: copied.read_text() if copied.exists() else "", bool)
     check("Wayland mode copies the text", "hank" in text, True)
     screenshot("wayland")
