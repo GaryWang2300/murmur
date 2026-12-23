@@ -16,6 +16,8 @@ Your voice is turned into text on your Mac. It is never sent anywhere or saved.
 
 It understands **English only**.
 
+There is also an experimental, simpler [version for Windows and Linux](windows-linux/README.md).
+
 To install it, see [How to set it up](#how-to-set-it-up). After that, see [How to use it](#how-to-use-it).
 
 ## Privacy

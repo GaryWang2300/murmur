@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "murmur-dictation"
+version = "0.1.0"
+description = "Types what you say. Experimental Windows and Linux version of Murmur."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "onnx-asr[cpu,hub]==0.13.0",
+    "numpy",
+    "regex",
+    "pynput==1.8.2",
+    "sounddevice==0.5.6",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pillow"]
+
+[project.gui-scripts]
+murmur = "murmur.__main__:main"
+
+[tool.setuptools]
+packages = ["murmur"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
