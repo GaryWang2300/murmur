@@ -109,7 +109,7 @@ def main():
     set_clipboard("my own clipboard")
     read = open_target("one.txt")
     hold(shot="listening")
-    check("held talk key: the words arrive", plain(wait_for(read, lambda t: "hank" in t)), want)
+    check("held talk key: the words arrive", plain(wait_for(read, lambda t: plain(t) == want)), want)
     time.sleep(1)
     check("the clipboard is put back", get_clipboard(), "my own clipboard")
     screenshot("done")
@@ -133,7 +133,7 @@ def main():
     keyboard.tap(Key.ctrl_r)
     time.sleep(1)
     keyboard.tap(Key.ctrl_r)
-    check("double tap: the words arrive", plain(wait_for(read, lambda t: "hank" in t)), want)
+    check("double tap: the words arrive", plain(wait_for(read, lambda t: plain(t) == want)), want)
     time.sleep(1)
     if WINDOWS:
         check("a copied file is still there", shell("(Get-Clipboard -Format FileDropList).Name"), thing.name)
