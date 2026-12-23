@@ -1,0 +1,8 @@
+Murmur uses:
+
+FluidAudio by FluidInference, Apache License 2.0 (see FluidAudio-LICENSE.txt)
+https://github.com/FluidInference/FluidAudio
+
+Parakeet TDT 0.6B v2 speech model by NVIDIA, converted to Core ML by FluidInference, CC BY 4.0
+https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2
+https://creativecommons.org/licenses/by/4.0/
