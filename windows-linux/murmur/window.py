@@ -104,6 +104,9 @@ class Window:
                         {"from": a.strip(), "to": b.strip()} for a, sign, b in (x.partition("=") for x in lines) if sign and a.strip()]))
         self._lines(f, "Try it here", "", None)
         ttk.Label(f, text="Closing this window quits Murmur. You can minimize it.", style="Soft.TLabel").pack(anchor="w", pady=(12, 0))
+        root.update_idletasks()  # placed high, so all of it fits on a small laptop screen
+        x = (root.winfo_screenwidth() - root.winfo_reqwidth()) // 2
+        root.geometry(f"+{x}+{max(0, (root.winfo_screenheight() - root.winfo_reqheight() - 110) // 2)}")
 
     def _choice(self, parent, title, options, value, changed):
         row = ttk.Frame(parent)
@@ -122,7 +125,7 @@ class Window:
 
     def _lines(self, parent, title, value, changed):
         ttk.Label(parent, text=title).pack(anchor="w", pady=(12, 4))
-        box = tk.Text(parent, width=1, height=3, bg=FIELD, fg=TEXT, insertbackground=TEXT, relief="flat", padx=8, pady=6, wrap="word",
+        box = tk.Text(parent, width=1, height=2, bg=FIELD, fg=TEXT, insertbackground=TEXT, relief="flat", padx=8, pady=6, wrap="word",
                       highlightthickness=1, highlightbackground=LINE, highlightcolor=ACCENT, font="TkTextFont", undo=True)
         box.insert("1.0", value)
         box.pack(fill="x")

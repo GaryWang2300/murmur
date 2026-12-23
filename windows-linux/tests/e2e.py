@@ -103,6 +103,8 @@ def main():
     want = "please send the report to the team by thursday\nthank you"
     home = TEMP / "home"
     app = start(home, wav)
+    time.sleep(1)
+    screenshot("window")
 
     set_clipboard("my own clipboard")
     read = open_target("one.txt")
